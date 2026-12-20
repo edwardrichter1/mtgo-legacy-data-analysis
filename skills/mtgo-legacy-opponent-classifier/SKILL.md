@@ -56,6 +56,7 @@ Unzip each archive into its own empty folder and run the scripts from this skill
 
 5. **Dashboard:** `python3 -I scripts/dashboard/build.py classified.json --appfiles <folder> --carddb <CardDataSource folder> [--since ...] [--deck NAME --combine] [--events events.json] --title "..." --out dashboard.html`
    - The output is one self-contained HTML file that opens in any browser. Rebuild it from scratch whenever new data comes in.
+   - In claude.ai, also build with `--fragment` and publish that file as an artifact, so the user gets a link. Republish to the same artifact URL on later updates; it's listed in their artifacts.
    - `--events` takes a JSON list like `[{"name": "Legacy Challenge, Dec 19", "start": "2026-12-19T21:00", "end": "2026-12-20T03:00"}]`, in the PC's local time. Build it from step 3's output. Matches outside every window are grouped by date.
 
 ## Growing the dashboard

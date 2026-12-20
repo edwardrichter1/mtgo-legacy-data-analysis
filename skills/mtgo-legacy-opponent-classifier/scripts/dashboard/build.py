@@ -2,12 +2,14 @@ r"""Build a self-contained HTML dashboard from classified matches.
 Usage:
   python3 -I build.py <classified.json> --appfiles <AppFiles folder> [--carddb <CardDataSource folder>]
       [--since YYYY-MM-DD] [--until YYYY-MM-DD] [--deck NAME --combine] [--events events.json]
-      [--title TEXT] [--out dashboard.html]
+      [--title TEXT] [--out dashboard.html] [--fragment]
 
 The dashboard is made of panels: every panels/p*.py file is loaded in name order. Each panel
 defines TITLE and build(ctx) -> list of blocks. To add an analysis, drop in a new panel file;
 nothing else needs changing. A panel that raises an error shows the error instead of breaking
 the dashboard.
+--fragment writes the page without doctype/html/head/body wrappers, for hosts that add
+their own (such as a claude.ai artifact).
 
 Blocks:
   {'type': 'kpis', 'items': [{'label', 'value', 'sub'}]}
@@ -51,6 +53,11 @@ def main():
     meta = {'title': a('--title', 'MTGO Legacy dashboard'), 'span': span, 'built': datetime.datetime.now().strftime('%Y-%m-%d %H:%M'),
             'decks': sorted({m['deck']['name'] for m in ctx['matches']})}
     page = TEMPLATE.replace('__TITLE__', html.escape(meta['title'])).replace('__DATA__', json.dumps({'meta': meta, 'sections': sections}).replace('</', '<\\/'))
+    if '--fragment' in argv:
+        for t in ('<!doctype html>\n', '<html lang="en">', '<head>', '</head>', '<body>', '</body>', '</html>', '<meta charset="utf-8">',
+                  '<meta name="viewport" content="width=device-width, initial-scale=1">'):
+            page = page.replace(t, '')
+        page = page.replace('</title>', '</title>\n<meta name="claude:search" content="A dashboard of Magic Online Legacy results built from game logs: match and game records, matchups by opponent archetype, game 1 vs sideboarded games, mulligans, play and draw, and sideboard cards. Charts and sortable tables, like a sports stats page.">', 1)
     out = a('--out', 'dashboard.html'); open(out, 'w', encoding='utf-8').write(page)
     print(f"{len(ctx['matches'])} matches, {len(sections)} panels -> {out}")
 
@@ -58,10 +65,11 @@ TEMPLATE = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__TITLE__</title>
 <style>
-:root{--bg:#fafaf9;--card:#fff;--ink:#1a1a1a;--ink2:#666;--muted:#878787;--line:#e7e7e7;--axis:#c2c2c2;--soft:#f1f1ef}
-@media (prefers-color-scheme: dark){:root{--bg:#141414;--card:#1e1e1e;--ink:#efefef;--ink2:#9c9c9c;--muted:#878787;--line:#303030;--axis:#474747;--soft:#262626}}
+:root{color-scheme:light;--bg:#fafaf9;--card:#fff;--ink:#1a1a1a;--ink2:#666;--muted:#878787;--line:#e7e7e7;--axis:#c2c2c2;--soft:#f1f1ef}
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#141414;--card:#1e1e1e;--ink:#efefef;--ink2:#9c9c9c;--muted:#878787;--line:#303030;--axis:#474747;--soft:#262626}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#141414;--card:#1e1e1e;--ink:#efefef;--ink2:#9c9c9c;--muted:#878787;--line:#303030;--axis:#474747;--soft:#262626}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+main{max-width:1080px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}*{min-width:0}
 header h1{font-size:24px;font-weight:600;margin:0}header p{color:var(--ink2);margin:4px 0 0;font-size:13px}
 nav{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 8px}nav a{font-size:13px;color:var(--ink2);text-decoration:none;padding:4px 10px;border:1px solid var(--line);border-radius:999px}nav a:hover{color:var(--ink)}
 section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:18px}
