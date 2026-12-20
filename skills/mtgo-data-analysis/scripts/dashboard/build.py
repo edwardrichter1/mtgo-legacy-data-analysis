@@ -1,7 +1,7 @@
 r"""Build a self-contained HTML dashboard from classified matches.
 Usage:
   python3 -I build.py <classified.json> --appfiles <AppFiles folder> [--carddb <CardDataSource folder>]
-      [--since YYYY-MM-DD] [--until YYYY-MM-DD] [--deck NAME --combine] [--events events.json]
+      [--since YYYY-MM-DD] [--until YYYY-MM-DD] [--format legacy|premodern|...] [--deck NAME --combine] [--events events.json]
       [--title TEXT] [--out dashboard.html] [--fragment]
 
 The dashboard is made of panels: every panels/p*.py file is loaded in name order. Each panel
@@ -50,14 +50,14 @@ def main():
         except Exception: blocks = [{'type': 'error', 'text': traceback.format_exc(limit=3)}]
         sections.append({'title': title, 'blocks': blocks})
     span = ' to '.join(x for x in [ctx['since'], ctx['until'] if ctx['until'] != '9999' else ''] if x) or 'all matches'
-    meta = {'title': a('--title', 'MTGO Legacy dashboard'), 'span': span, 'built': datetime.datetime.now().strftime('%Y-%m-%d %H:%M'),
+    meta = {'title': a('--title', 'MTGO ' + ctx['fmt'].capitalize() + ' dashboard'), 'span': span, 'built': datetime.datetime.now().strftime('%Y-%m-%d %H:%M'),
             'decks': sorted({m['deck']['name'] for m in ctx['matches']})}
     page = TEMPLATE.replace('__TITLE__', html.escape(meta['title'])).replace('__DATA__', json.dumps({'meta': meta, 'sections': sections}).replace('</', '<\\/'))
     if '--fragment' in argv:
         for t in ('<!doctype html>\n', '<html lang="en">', '<head>', '</head>', '<body>', '</body>', '</html>', '<meta charset="utf-8">',
                   '<meta name="viewport" content="width=device-width, initial-scale=1">'):
             page = page.replace(t, '')
-        page = page.replace('</title>', '</title>\n<meta name="claude:search" content="A dashboard of Magic Online Legacy results built from game logs: match and game records, matchups by opponent archetype, game 1 vs sideboarded games, mulligans, play and draw, and sideboard cards. Charts and sortable tables, like a sports stats page.">', 1)
+        page = page.replace('</title>', '</title>\n<meta name="claude:search" content="A dashboard of Magic Online results built from game logs: match and game records, matchups by opponent archetype, game 1 vs sideboarded games, mulligans, play and draw, and sideboard cards. Charts and sortable tables, like a sports stats page.">', 1)
     out = a('--out', 'dashboard.html'); open(out, 'w', encoding='utf-8').write(page)
     print(f"{len(ctx['matches'])} matches, {len(sections)} panels -> {out}")
 

@@ -2,12 +2,13 @@ r"""Match report: record, matchups, mulligans, play/draw and sideboard cards.
 Usage:
   python3 -I analyze.py <classified.json> --appfiles <AppFiles folder>
       [--carddb <CardDataSource folder>] [--since YYYY-MM-DD] [--until YYYY-MM-DD] [--deck NAME_SUBSTRING]
-      [--combine] [--format CLEGACY] [--out report.md] [--json report.json]
+      [--combine] [--format legacy|premodern|...] [--out report.md] [--json report.json]
 
 Saved decks (grouping *.xml) list cards by catalog ID, which the game logs don't use,
 so naming them needs MTGO's card database: the CardDataSource folder next to AppFiles
 (...\mtgo..tion_<HASH>\Data\CardDataSource). With --carddb, each match is matched to
-the saved deck of --format that best fits the cards you showed, and only those matches
+the saved deck of --format (default legacy; MTGO codes that share a rules file count,
+so Premodern includes Hula Hoop) that best fits the cards you showed, and only those matches
 are counted. Ties go to the most recently saved deck. A saved deck file only keeps its
 latest version, so matches played with an older, since-edited list are matched to the
 closest list that still exists. When versions differ by only a few cards, matches can be
@@ -81,10 +82,14 @@ def prepare(argv):
     argv: [classified.json, --appfiles X, --carddb Y, --since, --until, --deck, --combine, --format]"""
     a = lambda k, d=None: argv[argv.index(k)+1] if k in argv else d
     rows = json.load(open(argv[0]))
-    folder = a('--appfiles'); fmt = a('--format', 'CLEGACY')
+    folder = a('--appfiles')
     if not folder: sys.exit('Pass --appfiles <AppFiles folder> so saved decks can be read.')
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from classify import FORMATS, format_name
+    fmt = format_name(a('--format', 'legacy'))
+    codes = [c for c, n in FORMATS.items() if n == fmt] or [a('--format')]
+    rows = [r for r in rows if r.get('format', fmt) == fmt]
     db = load_carddb(a('--carddb')) if a('--carddb') else None
-    decks = load_decks(folder, fmt) if db else []
+    decks = [d for c in codes for d in load_decks(folder, c)] if db else []
     for d in decks: name_deck(d, db)
     if a('--deck'): decks = [d for d in decks if a('--deck').lower() in (d['name'] or '').lower()]
     if '--combine' in argv and decks:

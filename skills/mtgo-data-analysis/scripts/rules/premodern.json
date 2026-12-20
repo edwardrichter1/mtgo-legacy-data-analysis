@@ -1,0 +1,440 @@
+{
+ "_doc": "Premodern archetype rules (cards from Fourth Edition through Scourge). Same shape as legacy.json. Built Dec 2026; names follow MTGGoldfish Premodern metagame (https://www.mtggoldfish.com/metagame/premodern), from the user's Premodern/Hula Hoop opponents and common Premodern archetypes (Draftsim, MTGGoldfish Premodern leagues).",
+ "combo_cutoff": "Madness",
+ "archetypes": {
+  "Aluren": [
+   [
+    "Aluren"
+   ],
+   [
+    "Cavern Harpy",
+    "Raven Familiar",
+    "Man-o'-War",
+    "Wirewood Savage"
+   ],
+   [
+    "Intuition",
+    "Brainstorm"
+   ]
+  ],
+  "Oath of Druids": [
+   [
+    "Oath of Druids"
+   ],
+   [
+    "Spike Feeder",
+    "Akroma, Angel of Wrath",
+    "Gaea's Blessing"
+   ],
+   [
+    "Counterspell",
+    "Impulse"
+   ]
+  ],
+  "Pandeburst": [
+   [
+    "Pandemonium",
+    "Saproling Burst"
+   ],
+   [
+    "Intuition",
+    "Replenish",
+    "Burning Wish"
+   ],
+   [
+    "Lion's Eye Diamond",
+    "Mox Diamond",
+    "Ancient Tomb"
+   ]
+  ],
+  "Brain Freeze Storm": [
+   [
+    "Brain Freeze",
+    "Mind's Desire",
+    "Tendrils of Agony"
+   ],
+   [
+    "Cunning Wish",
+    "Burning Wish",
+    "Frantic Search",
+    "Lion's Eye Diamond"
+   ],
+   [
+    "Dark Ritual",
+    "Lotus Petal",
+    "Accumulated Knowledge"
+   ]
+  ],
+  "Enchantress": [
+   [
+    "Argothian Enchantress",
+    "Enchantress's Presence",
+    "Serra's Sanctum",
+    "Solitary Confinement",
+    "Verduran Enchantress"
+   ],
+   [
+    "Opalescence",
+    "Sterling Grove",
+    "Wild Growth",
+    "Rancor"
+   ],
+   [
+    "Replenish",
+    "Seal of Cleansing",
+    "Enlightened Tutor"
+   ]
+  ],
+  "Replenish": [
+   [
+    "Replenish"
+   ],
+   [
+    "Opalescence",
+    "Parallax Wave",
+    "Parallax Tide",
+    "Attunement",
+    "Frantic Search"
+   ],
+   [
+    "Enlightened Tutor",
+    "Careful Study",
+    "Seal of Cleansing"
+   ]
+  ],
+  "Reanimator": [
+   [
+    "Reanimate",
+    "Exhume",
+    "Animate Dead",
+    "Necromancy"
+   ],
+   [
+    "Entomb",
+    "Buried Alive",
+    "Careful Study"
+   ],
+   [
+    "Dark Ritual",
+    "Akroma, Angel of Wrath"
+   ]
+  ],
+  "Tinker": [
+   [
+    "Tinker"
+   ],
+   [
+    "Phyrexian Colossus",
+    "Masticore",
+    "Thran Dynamo",
+    "Grim Monolith"
+   ],
+   [
+    "Mind Stone",
+    "Voltaic Key"
+   ]
+  ],
+  "Survival (Rec-Sur)": [
+   [
+    "Recurring Nightmare"
+   ],
+   [
+    "Survival of the Fittest",
+    "Squee, Goblin Nabob",
+    "Karmic Guide",
+    "Anger",
+    "Wonder"
+   ],
+   [
+    "Birds of Paradise",
+    "Wall of Blossoms"
+   ]
+  ],
+  "Stiflenought": [
+   [
+    "Phyrexian Dreadnought"
+   ],
+   [
+    "Stifle",
+    "Foil",
+    "Misdirection"
+   ],
+   [
+    "Gush",
+    "Daze",
+    "Counterspell"
+   ]
+  ],
+  "Goblins": [
+   [
+    "Goblin Lackey",
+    "Goblin Piledriver",
+    "Goblin Ringleader",
+    "Goblin Warchief",
+    "Goblin Matron",
+    "Siege-Gang Commander",
+    "Gempalm Incinerator"
+   ],
+   [
+    "Goblin Sharpshooter",
+    "Goblin Welder"
+   ],
+   [
+    "Mogg Fanatic",
+    "Rishadan Port"
+   ]
+  ],
+  "Elves": [
+   [
+    "Priest of Titania",
+    "Wirewood Symbiote",
+    "Quirion Ranger",
+    "Elvish Champion",
+    "Multani's Acolyte"
+   ],
+   [
+    "Gaea's Cradle",
+    "Fyndhorn Elves",
+    "Masticore"
+   ],
+   [
+    "Llanowar Elves",
+    "Birds of Paradise"
+   ]
+  ],
+  "Madness": [
+   [
+    "Basking Rootwalla",
+    "Arrogant Wurm",
+    "Roar of the Wurm",
+    "Aquamoeba"
+   ],
+   [
+    "Wild Mongrel",
+    "Circular Logic",
+    "Deep Analysis",
+    "Call of the Herd"
+   ],
+   [
+    "Careful Study",
+    "Merfolk Looter",
+    "Mana Leak"
+   ]
+  ],
+  "5c Hermit Druid": [
+   [
+    "Hermit Druid",
+    "Volrath's Shapeshifter"
+   ],
+   [
+    "Phyrexian Devourer",
+    "Krosan Reclamation",
+    "Survival of the Fittest",
+    "Unearth"
+   ],
+   [
+    "Wall of Roots",
+    "Cabal Therapy",
+    "Birds of Paradise",
+    "Gemstone Mine"
+   ]
+  ],
+  "Mono-Red Sligh": [
+   [
+    "Jackal Pup",
+    "Sulfuric Vortex",
+    "Cursed Scroll"
+   ],
+   [
+    "Fireblast",
+    "Grim Lavamancer",
+    "Barbarian Ring",
+    "Incinerate"
+   ],
+   [
+    "Lightning Bolt",
+    "Mogg Fanatic",
+    "Seal of Fire"
+   ]
+  ],
+  "Mono-Black Midrange": [
+   [
+    "Graveborn Muse",
+    "Rotlung Reanimator"
+   ],
+   [
+    "Hypnotic Specter",
+    "Withered Wretch",
+    "Phyrexian Arena",
+    "Nantuko Shade",
+    "Ravenous Rats"
+   ],
+   [
+    "Dark Ritual",
+    "Cabal Therapy",
+    "Duress",
+    "Smother"
+   ]
+  ],
+  "Terragedon": [
+   [
+    "Terravore"
+   ],
+   [
+    "Armageddon",
+    "Thermokarst",
+    "Mox Diamond"
+   ],
+   [
+    "Wild Growth",
+    "Stone Rain",
+    "Wasteland"
+   ]
+  ],
+  "Orzhov Control / Deadguy Ale": [
+   [
+    "Vindicate"
+   ],
+   [
+    "Exalted Angel",
+    "Decree of Justice",
+    "Caves of Koilos",
+    "Phyrexian Arena"
+   ],
+   [
+    "Swords to Plowshares",
+    "Duress"
+   ]
+  ],
+  "Psychatog (Dimir / Gro-A-Tog)": [
+   [
+    "Psychatog"
+   ],
+   [
+    "Accumulated Knowledge",
+    "Fact or Fiction",
+    "Circular Logic",
+    "Gush"
+   ],
+   [
+    "Duress",
+    "Counterspell",
+    "Smother"
+   ]
+  ],
+  "Azorius Control (Landstill)": [
+   [
+    "Standstill"
+   ],
+   [
+    "Mishra's Factory",
+    "Faerie Conclave",
+    "Treetop Village",
+    "Wrath of God"
+   ],
+   [
+    "Counterspell",
+    "Fact or Fiction",
+    "Impulse",
+    "Swords to Plowshares"
+   ]
+  ],
+  "Prison (Stasis / Tangle Wire)": [
+   [
+    "Stasis",
+    "Winter Orb",
+    "Tangle Wire",
+    "Smokestack"
+   ],
+   [
+    "Sphere of Resistance",
+    "Black Vise",
+    "Powder Keg",
+    "Cursed Totem"
+   ],
+   [
+    "Ancient Tomb",
+    "City of Traitors",
+    "Mishra's Factory"
+   ]
+  ],
+  "Golgari / The Rock": [
+   [
+    "Pernicious Deed"
+   ],
+   [
+    "Innocent Blood",
+    "Wall of Blossoms",
+    "Yavimaya Elder",
+    "Ravenous Baloth"
+   ],
+   [
+    "Cabal Therapy",
+    "Duress",
+    "Call of the Herd"
+   ]
+  ]
+ },
+ "priority": [
+  "Aluren",
+  "5c Hermit Druid",
+  "Oath of Druids",
+  "Pandeburst",
+  "Brain Freeze Storm",
+  "Enchantress",
+  "Replenish",
+  "Reanimator",
+  "Tinker",
+  "Survival (Rec-Sur)",
+  "Stiflenought",
+  "Psychatog (Dimir / Gro-A-Tog)",
+  "Goblins",
+  "Elves",
+  "Madness",
+  "Terragedon",
+  "Prison (Stasis / Tangle Wire)",
+  "Golgari / The Rock",
+  "Mono-Red Sligh",
+  "Mono-Black Midrange",
+  "Orzhov Control / Deadguy Ale",
+  "Azorius Control (Landstill)"
+ ],
+ "heuristics": [
+  {
+   "colors": [
+    "R"
+   ],
+   "cards": [
+    "Lightning Bolt",
+    "Incinerate",
+    "Fireblast",
+    "Mogg Fanatic"
+   ],
+   "archetype": "Mono-Red Sligh"
+  },
+  {
+   "colors": [
+    "B"
+   ],
+   "cards": [
+    "Dark Ritual",
+    "Hypnotic Specter",
+    "Withered Wretch"
+   ],
+   "archetype": "Mono-Black Midrange"
+  },
+  {
+   "colors": [
+    "U",
+    "UW"
+   ],
+   "cards": [
+    "Counterspell",
+    "Fact or Fiction",
+    "Mishra's Factory"
+   ],
+   "archetype": "Azorius Control (Landstill)"
+  }
+ ],
+ "relabel": []
+}

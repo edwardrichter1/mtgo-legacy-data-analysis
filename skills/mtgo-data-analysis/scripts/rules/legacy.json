@@ -1,5 +1,5 @@
 {
- "_doc": "Each archetype: defining cards settle it (10 pts), strong signals 3 pts, supporting cards 1 pt. 'priority' breaks ties between defining cards: archetypes before the 'combo_cutoff' entry win outright (Certain).",
+ "_doc": "Legacy archetype rules. Each archetype: [defining cards (10 pts, settle it), strong signals (3 pts), supporting cards (1 pt)]. Archetypes before combo_cutoff in priority win outright (Certain). heuristics apply only when no defining card was seen.",
  "combo_cutoff": "Energy",
  "archetypes": {
   "Doomsday": [
@@ -719,10 +719,12 @@
   "Stoneblade",
   "Affinity / Saga"
  ],
- "color_heuristics": {
-  "_doc": "Used only when no defining card was seen. Needs card colours: from cardinfo.json if present, else from basic/dual lands the opponent played.",
-  "mono_white_creatures": "Death and Taxes",
-  "blue_black_tempo_cards": {
+ "heuristics": [
+  {
+   "needs": "mono_white_creatures",
+   "archetype": "Death and Taxes"
+  },
+  {
    "colors": [
     "UB",
     "U",
@@ -737,7 +739,7 @@
    ],
    "archetype": "Dimir Tempo"
   },
-  "izzet_cards": {
+  {
    "colors": [
     "UR",
     "R"
@@ -749,5 +751,16 @@
    ],
    "archetype": "Izzet Delver"
   }
+ ],
+ "relabel": [
+  {
+   "from": "Izzet Delver",
+   "colors_lack": "U",
+   "colors_have": "B",
+   "to": "Rakdos Tempo"
+  }
+ ],
+ "fallback_cards": {
+  "Show and Tell": "Show and Tell (variant unclear)"
  }
 }

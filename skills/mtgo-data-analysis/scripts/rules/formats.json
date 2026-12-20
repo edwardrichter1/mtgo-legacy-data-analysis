@@ -1,0 +1,13 @@
+{
+ "_doc": "MTGO deck FormatCode -> rules file name in this folder. Formats sharing a card pool share a rules file (MTGO has run Premodern under the name Hula Hoop). A format with no rules file gets 'Unclassified'.",
+ "CLEGACY": "legacy",
+ "CPREMODERN": "premodern",
+ "CHULAHOOP": "premodern",
+ "CMODERN": "modern",
+ "CVINTAGE": "vintage",
+ "CPIONEER": "pioneer",
+ "CPAUPER": "pauper",
+ "CSTANDARD": "standard",
+ "CCMDRDUEL": "commander-duel",
+ "CFREEFORM": "freeform"
+}
