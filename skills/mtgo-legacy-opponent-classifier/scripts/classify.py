@@ -66,4 +66,4 @@ if __name__ == '__main__':
     for r in rows:
         r['arch'], r['confidence'], r['evidence'], r['opp_colors'] = classify(r['opp_cards'])
     json.dump(rows, open(sys.argv[2], 'w'), indent=1, ensure_ascii=False)
-    for r in rows: print(r['start'], r['opponent'], r['result'], r['games'], '|', r['arch'], f"({r['confidence']})", '|', ', '.join(r['evidence'][:4]))
+    for r in rows: print(r['start'], r['opponent'], r['result'], r['games_score'], '|', r['arch'], f"({r['confidence']})", '|', ', '.join(r['evidence'][:4]))

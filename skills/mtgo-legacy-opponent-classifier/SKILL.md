@@ -1,6 +1,6 @@
 ---
 name: mtgo-legacy-opponent-classifier
-description: Parse Magic Online (MTGO) game logs and classify each opponent's Legacy deck archetype, with match results, event type (league or challenge) and win rates by matchup.
+description: Analyze Magic Online (MTGO) Legacy game logs - classify each opponent's archetype and report results, matchups, leagues vs challenges, mulligans, play/draw and sideboard cards.
 ---
 
 # MTGO Legacy opponent classifier
@@ -27,16 +27,19 @@ What's in the folder:
 - `Match_GameLog_<id>.dat`: one file per match with the play-by-play. This is the main source.
 - `Match_GameChat_<id>.dat`: the in-game chat for the same match. It's often empty.
 - `mtgo_game_history`: event info (league or challenge, tournament rounds, opponents).
-- `grouping *.xml`: saved decks. Cards appear only as CatIds; turning those into names needs the client card database (`Data\CardDataSource` in the install folder), which isn't in AppFiles.
+- `grouping *.xml`: saved decks, including sideboards. Cards appear only as catalog IDs, which the game logs don't use. Naming them needs MTGO's card database.
+
+The card database is the **CardDataSource** folder, one level up from AppFiles: `...\mtgo..tion_<HASH>\Data\CardDataSource`. It lists every card on MTGO, so it only needs re-zipping after an MTGO update. Ask for it when the user wants deck or sideboard stats.
 
 The logs only show public information. Hidden cards, such as the contents of a Doomsday pile, appear only when something reveals them.
 
 ## Steps
 
-Unzip into its own empty folder and run the scripts from this skill folder, using `python3 -I`.
+Unzip each archive into its own empty folder and run the scripts from this skill folder, using `python3 -I`.
 
 1. **Parse:** `python3 -I scripts/parse_logs.py <unzipped folder> matches.json --me <YOUR_MTGO_USERNAME>`
-   Each match gets a start time (the PC's local time), opponent, result (W, L or unfinished), game score, the user's cards and the opponent's cards.
+   - Each match gets a start time (the PC's local time), opponent, result (W, L or unfinished), game score, the user's cards and the opponent's cards.
+   - Each match also gets a `games` list. Every game records its result, `on_play` (from "X chooses to play first"), the hand sizes both players kept (from "begins the game with N cards"), and the cards seen that game.
 2. **Classify:** `python3 -I scripts/classify.py matches.json classified.json`
    - This adds the archetype, a confidence level and the evidence cards.
    - Pass `--cardinfo cardinfo.json` if a card database is available. It maps each card name to `{color, creature, land}` and enables the mono-white creature check. Without it, colors are inferred from lands.
@@ -45,7 +48,19 @@ Unzip into its own empty folder and run the scripts from this skill folder, usin
    - Challenges show up as a name like "Legacy Challenge 16", with `Tournament:<id> Round:<n>` tags followed by the opponents in round order.
    - Leagues show up as "Play up to 5 rounds with your Legacy deck". A league covers up to five consecutive matches, so group them by order and time.
    - Say when an event grouping is inferred from order rather than read directly from the file.
-4. **Filter to Legacy.** Drop matches where neither player's cards fit a Legacy archetype. Drafts and other formats can turn up in the same folder.
+4. **Report:** `python3 -I scripts/analyze.py classified.json --appfiles <folder> --carddb <CardDataSource folder> [--since YYYY-MM-DD] [--deck NAME --combine] --out report.md`
+   - This covers the record, matchups, mulligans, play/draw and sideboard cards.
+   - With `--carddb`, each match is matched to the user's saved Legacy deck that best fits the cards they showed. Matches with no matching deck, such as drafts or other formats, are dropped.
+   - Without `--carddb`, every match in the date range is counted, and the deck and sideboard sections are skipped. In that case, filter to Legacy with `--since`.
+   - A saved deck file only keeps its latest version. When two lists differ by a few cards, matches split between them arbitrarily. Use `--deck <name part> --combine` to treat every version as one deck.
+
+### What the report measures
+- **Mulligans:** the user's mulligan rate, average hand size, and record by hand size kept (7, 6, 5). The rate is also split by deck and day, and compared with the opponents' mulligan rate as a baseline. To compare events (leagues vs. a challenge), slice by the event times from step 3.
+- **Play/draw:** the record on the play vs. the draw, how often the user was on the play in game 1 (the die roll) vs. later games, and both splits by matchup.
+- **Sideboard cards:** for each sideboard card, the games 2 and 3 where it showed up, the record in those games, and the matchups. Compare that against the deck's overall record in games 2 and 3.
+  - MTGO doesn't log sideboarding, so a card sided in but never drawn is invisible. Describe this stat as "record when seen," not "record when brought in."
+  - When a card is in both the main deck and the sideboard, sightings can't be told apart, and the report flags it.
+  - A sideboard card seen in game 1 means the deck match is probably wrong.
 
 ## How classification works (`scripts/rules.json`)
 
@@ -67,6 +82,7 @@ Users correct calls by stating a rule, for example "Omniscience always means Omn
 ### Change log
 - 2026-10: Built from MTGGoldfish's Legacy metagame. Omniscience → Omni-Tell; Aluren or Acererak → Aluren Tell, which wins over Omni-Tell; mono-white creatures → Death and Taxes; energy creatures → Energy. Shuko moved to Nadu/Cephalid. Death's Shadow added; Cori-Steel Cutter folded into Izzet Delver. Hedge Maze and Stock Up added as Sneak and Show support. Rakdos Tempo relabel added.
 - 2026-12: Removed Nadu / Cradle Control (Nadu is banned in Legacy); added Maverick (Lavinia, Collector Ouphe, GSZ, Karakas, Noble Hierarch). Added Infect (Glistener Elf, Blighted Agent, Inkmoth Nexus). Added Formidable Speaker as an Aluren Tell signal.
+- 2026-12: Added `analyze.py`, covering mulligans, play/draw and sideboard cards seen. Deck and sideboard naming use the card database. `parse_logs.py` now records per-game data.
 
 ## Reporting
 

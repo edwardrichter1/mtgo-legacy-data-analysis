@@ -12,6 +12,9 @@ This skill parses MTGO's `Match_GameLog_*.dat` files and works out which Legacy 
 - The opponent's archetype, a confidence level (Certain, Likely, Probable or Guess), and the cards behind the call
 - Whether each match was part of a league or a challenge, read from `mtgo_game_history`
 - Your win rates by matchup
+- Mulligans: how often you mulliganed, the hand size you kept, and your record on seven vs. six vs. five, compared with your opponents
+- Play/draw: your record on the play vs. on the draw, overall and by matchup
+- Sideboard cards: for each card in your saved sideboard, the games 2 and 3 where it showed up and your record in them. MTGO doesn't log sideboarding, so this is your record when a card was seen, not when it was brought in.
 
 The archetype rules live in [`scripts/rules.json`](skills/mtgo-legacy-opponent-classifier/scripts/rules.json). Each archetype has three card lists: defining cards that settle the call, strong signals, and supporting cards. The names follow [MTGGoldfish's Legacy metagame](https://www.mtggoldfish.com/metagame/legacy). Corrections and new archetypes are welcome; see the change log in [`SKILL.md`](skills/mtgo-legacy-opponent-classifier/SKILL.md).
 
@@ -24,6 +27,7 @@ The archetype rules live in [`scripts/rules.json`](skills/mtgo-legacy-opponent-c
    ...\Apps\2.0\Data\<RANDOM_1>\<RANDOM_2>\mtgo..tion_<HASH>\Data\AppFiles\<USER_FOLDER_ID>\
    ```
 4. Zip that folder.
+5. For deck and sideboard stats, also zip the `CardDataSource` folder, one level up from AppFiles (`...\mtgo..tion_<HASH>\Data\CardDataSource`). It's MTGO's card database, used to turn the card IDs in your saved decks into names. It only changes when MTGO updates.
 
 ## Installing
 
@@ -49,7 +53,11 @@ cd skills/mtgo-legacy-opponent-classifier
 python3 scripts/parse_logs.py /path/to/AppFiles matches.json --me YOUR_MTGO_USERNAME
 python3 scripts/classify.py matches.json classified.json
 python3 scripts/event_history.py /path/to/AppFiles/mtgo_game_history
+python3 scripts/analyze.py classified.json --appfiles /path/to/AppFiles \
+    --carddb /path/to/CardDataSource --since 2026-12-01 --out report.md
 ```
+
+To treat every saved version of a deck as one deck, add `--deck <part of the deck name> --combine`.
 
 ## Limits
 
