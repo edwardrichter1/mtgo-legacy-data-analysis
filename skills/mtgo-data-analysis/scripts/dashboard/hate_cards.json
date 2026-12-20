@@ -1,0 +1,4 @@
+{
+ "_doc": "Opponent cards to track in games 2 and 3, for the 'Against hate cards' panel. Keyed by your own archetype (my_arch). Edit freely: add a card name exactly as MTGO prints it.",
+ "Sewer-Cam Combo": ["Leyline of the Void", "Wrath of the Skies", "Null Rod", "Force of Vigor", "Meltdown", "Collector Ouphe", "Kolaghan's Command", "Haywire Mite", "Abrade", "Clarion Conqueror", "Pithing Needle", "Surgical Extraction", "Karn, the Great Creator", "Boseiju, Who Endures", "Stony Silence", "Hurkyl's Recall", "Shattering Spree", "Vandalblast"]
+}
