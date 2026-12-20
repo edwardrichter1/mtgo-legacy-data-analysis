@@ -61,7 +61,7 @@ Unzip each archive into its own empty folder and run the scripts from this skill
 5. **Dashboard:** `python3 -I scripts/dashboard/build.py classified.json --appfiles <folder> --carddb <CardDataSource folder> --format <format> [--since ...] [--deck NAME --combine] [--events events.json] --title "..." --out dashboard.html`
    - The output is one self-contained HTML file that opens in any browser. Rebuild it from scratch whenever new data comes in.
    - In claude.ai, also build with `--fragment` and publish that file as an artifact, so the user gets a link. Republish to the same artifact URL on later updates; it's listed in their artifacts.
-   - `--events` takes a JSON list like `[{"name": "Legacy Challenge, Dec 19", "start": "2026-12-19T21:00", "end": "2026-12-20T03:00"}]`, in the PC's local time. Build it from step 3's output. Matches outside every window are grouped by date.
+   - `--events` takes a JSON list like `[{"name": "Legacy Challenge, Dec 19", "start": "2026-12-19T21:00", "end": "2026-12-20T03:00"}]`, in the PC's local time. Build it from step 3's output. With `--events`, the Mulligans section also shows the mulligan rate by event.
 
 ## Growing the dashboard
 
@@ -113,6 +113,7 @@ Users correct calls by stating a rule, for example "Omniscience always means Omn
 - 2026-12: (Legacy) Removed Nadu / Cradle Control (Nadu is banned in Legacy); added Maverick (Lavinia, Collector Ouphe, GSZ, Karakas, Noble Hierarch). Added Infect (Glistener Elf, Blighted Agent, Inkmoth Nexus). Added Formidable Speaker as an Aluren Tell signal.
 - 2026-12: Added `analyze.py`, covering mulligans, play/draw and sideboard cards seen. Deck and sideboard naming use the card database. `parse_logs.py` now records per-game data.
 - 2026-12: (Legacy) Ninjas now settled by Ingenious Infiltrator or either Yuriko (Hope from the Shadows added); Spellstutter Sprite, Moon-Circuit Hacker and Changeling Outcast as strong signals.
+- 2026-12: Dashboard: removed the mulligan-rate-by-day chart; mulligan rate by event shows only when `--events` is given.
 - 2026-12: (Premodern) Psychatog split into Dimir Psychatog and Gro-A-Tog: Quirion Dryad settles Gro-A-Tog, and Psychatog decks showing non-Dimir mana (WRG lands, City of Brass, Mox Diamond, Swords) are relabeled Gro-A-Tog. Relabels now apply at every confidence level.
 - 2026-12: Deck filters (`--my-arch`, `--mine`, `--not-mine`); `--combine` merges the decks the filtered matches actually used; chart animation off so every chart draws immediately. `--combine` weights versions by matches played; `--deck-has` limits the deck pool.
 - 2026-12: Renamed to mtgo-data-analysis; rules split per format (`rules/legacy.json`, `rules/premodern.json`, `rules/formats.json`). Format is detected per match from saved decks; Hula Hoop maps to Premodern. Premodern rules built from MTGGoldfish's Premodern metagame and the user's opponents. Added `my_arch` and a "Your decks" dashboard panel.
