@@ -306,22 +306,6 @@
     "Duress"
    ]
   ],
-  "Psychatog (Dimir / Gro-A-Tog)": [
-   [
-    "Psychatog"
-   ],
-   [
-    "Accumulated Knowledge",
-    "Fact or Fiction",
-    "Circular Logic",
-    "Gush"
-   ],
-   [
-    "Duress",
-    "Counterspell",
-    "Smother"
-   ]
-  ],
   "Azorius Control (Landstill)": [
    [
     "Standstill"
@@ -373,6 +357,41 @@
     "Duress",
     "Call of the Herd"
    ]
+  ],
+  "Dimir Psychatog": [
+   [
+    "Psychatog"
+   ],
+   [
+    "Accumulated Knowledge",
+    "Fact or Fiction",
+    "Circular Logic",
+    "Gush"
+   ],
+   [
+    "Duress",
+    "Counterspell",
+    "Smother",
+    "Polluted Delta",
+    "Underground River"
+   ]
+  ],
+  "Gro-A-Tog": [
+   [
+    "Quirion Dryad"
+   ],
+   [
+    "Psychatog",
+    "Mox Diamond",
+    "Gush",
+    "Accumulated Knowledge"
+   ],
+   [
+    "Swords to Plowshares",
+    "City of Brass",
+    "Gemstone Mine",
+    "Brainstorm"
+   ]
   ]
  },
  "priority": [
@@ -387,7 +406,8 @@
   "Tinker",
   "Survival (Rec-Sur)",
   "Stiflenought",
-  "Psychatog (Dimir / Gro-A-Tog)",
+  "Gro-A-Tog",
+  "Dimir Psychatog",
   "Goblins",
   "Elves",
   "Madness",
@@ -436,5 +456,43 @@
    "archetype": "Azorius Control (Landstill)"
   }
  ],
- "relabel": []
+ "relabel": [
+  {
+   "from": "Dimir Psychatog",
+   "to": "Gro-A-Tog",
+   "colors_any": "WRG",
+   "cards_any": [
+    "Swords to Plowshares",
+    "Quirion Dryad",
+    "Mox Diamond",
+    "City of Brass",
+    "Gemstone Mine",
+    "Forest",
+    "Plains",
+    "Mountain",
+    "Brushland",
+    "Yavimaya Coast",
+    "Karplusan Forest",
+    "Adarkar Wastes",
+    "Shivan Reef",
+    "Llanowar Wastes",
+    "Wooded Foothills",
+    "Windswept Heath",
+    "Bloodstained Mire",
+    "Tropical Island",
+    "Volcanic Island",
+    "Tundra",
+    "Savannah",
+    "Taiga",
+    "Plateau",
+    "Scrubland",
+    "Bayou",
+    "Badlands",
+    "Treva's Ruins",
+    "Crosis's Catacombs",
+    "Lightning Bolt",
+    "Fire // Ice"
+   ]
+  }
+ ]
 }

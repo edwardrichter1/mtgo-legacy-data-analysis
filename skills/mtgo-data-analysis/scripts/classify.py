@@ -47,13 +47,23 @@ class Ruleset:
             elif not self.info and c in LANDC: out |= set(LANDC[c])
         return ''.join(k for k in 'WUBRG' if k in out)
 
-    def relabel(self, best, col):
+    def relabel(self, best, col, seen=()):
+        """Rename an archetype by colors or cards. colors_lack/colors_have must all hold; if
+        colors_any or cards_any is given, at least one of those must also hit."""
         for r in self.R.get('relabel', []):
-            if best == r['from'] and r.get('colors_lack', '') not in col and all(ch in col for ch in r.get('colors_have', '')):
-                return r['to']
+            if best != r['from']: continue
+            if r.get('colors_lack') and r['colors_lack'] in col: continue
+            if not all(ch in col for ch in r.get('colors_have', '')): continue
+            anys = [k for k in ('colors_any', 'cards_any') if k in r]
+            if anys and not (any(ch in col for ch in r.get('colors_any', '')) or set(r.get('cards_any', [])) & set(seen)): continue
+            return r['to']
         return best
 
     def classify(self, cs):
+        a, conf, evid, col = self._classify(cs)
+        return self.relabel(a, col, set(cs)), conf, evid, col
+
+    def _classify(self, cs):
         seen = set(cs); sc = collections.Counter(); ev = collections.defaultdict(list); W = self.W
         for c in seen:
             for a, w in W.get(c, {}).items(): sc[a] += w; ev[a].append(c)
@@ -67,7 +77,7 @@ class Ruleset:
             elif not others: conf = 'Likely' if sc[best] >= 13 else 'Probable'
             else: conf = 'Probable' if sc[best] >= max(sc[x] for x in others) + 5 else 'Guess'
             evid = sorted(c for c in ev[best] if W[c][best] >= 3) or sorted(ev[best])
-            return self.relabel(best, col), conf, evid, col
+            return best, conf, evid, col
         for card, label in self.R.get('fallback_cards', {}).items():
             if card in seen: return label, 'Probable', [card], col
         if sc:
