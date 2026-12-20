@@ -4,7 +4,9 @@ Usage: python3 -I parse_logs.py <AppFiles folder> <out.json> --me <YOUR_MTGO_USE
 Per match: id, start (PC local time), opponent, result (W/L/unfinished), game score,
 my_cards / opp_cards (every card seen across the match), and a `games` list.
 Per game: number, result (W/L/None if unfinished), on_play (True/False/None),
-my_hand / opp_hand (cards kept after mulligans), my_cards / opp_cards seen that game,
+my_hand / opp_hand (cards kept after mulligans), turns (last turn number reached),
+last_turn_player, last_turn_my_activations ([source card, [target cards]] for each ability
+you activated on the game's last turn), my_cards / opp_cards seen that game,
 and my_catids (card name -> MTGO catalog IDs seen, used to match sideboard cards)."""
 import sys, re, glob, os, json, datetime, collections
 
@@ -43,7 +45,8 @@ def cards_in(v, pattern=C):
     return []
 
 def new_game(n):
-    return dict(number=n, result=None, on_play=None, my_hand=None, opp_hand=None,
+    return dict(number=n, result=None, on_play=None, my_hand=None, opp_hand=None, turns=0,
+                last_turn_player=None, last_turn_my_activations=[],
                 my_cards=collections.Counter(), opp_cards=collections.Counter(), my_catids={})
 
 def parse_match(path, me):
@@ -69,6 +72,14 @@ def parse_match(path, me):
         mm = re.match(r'(.+?) (?:puts .* and )?begins the game with (\w+) cards? in hand', m)
         if mm and mm.group(2) in NUM:
             g['my_hand' if mm.group(1) == me else 'opp_hand'] = NUM[mm.group(2)]
+        mm = re.match(r'Turn (\d+): (.+)$', m)
+        if mm:
+            g['turns'] = int(mm.group(1)); g['last_turn_player'] = mm.group(2).strip(); g['last_turn_my_activations'] = []
+        if m.startswith(me + ' activates an ability of '):
+            v = m[len(me)+1:]
+            src = re.findall(C, v)[:1]
+            tg = re.findall(C, v.split(' targeting ', 1)[1]) if ' targeting ' in v else []
+            if src: g['last_turn_my_activations'].append([src[0], tg])
         if m.startswith(me + ' '):
             v = m[len(me)+1:]; g['my_cards'].update(cards_in(v))
             for name, cid in cards_in(raw.replace('@P', '')[len(me)+1:], CID):

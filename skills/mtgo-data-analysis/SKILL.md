@@ -41,7 +41,7 @@ Unzip each archive into its own empty folder and run the scripts from this skill
 
 1. **Parse:** `python3 -I scripts/parse_logs.py <unzipped folder> matches.json --me <YOUR_MTGO_USERNAME>`
    - Each match gets a start time (the PC's local time), opponent, result (W, L or unfinished), game score, the user's cards and the opponent's cards.
-   - Each match also gets a `games` list. Every game records its result, `on_play` (from "X chooses to play first"), the hand sizes both players kept (from "begins the game with N cards"), and the cards seen that game.
+   - Each match also gets a `games` list. Every game records its result, `on_play` (from "X chooses to play first"), the hand sizes both players kept (from "begins the game with N cards"), `turns` (the last turn number reached), `last_turn_my_activations` (every ability the user activated on the game's last turn, as source card plus targets), and the cards seen that game.
 2. **Classify:** `python3 -I scripts/classify.py matches.json classified.json --appfiles <folder> --carddb <CardDataSource folder>`
    - Each match first gets a `format`: the format of the user's saved deck that best fits the cards they showed. `rules/formats.json` maps MTGO format codes to rules files. Formats that share a card pool share a file, so Hula Hoop (`CHULAHOOP`), which MTGO has used as a name for Premodern, counts as Premodern.
    - Without the card database, pass `--format legacy` (or another format) to set one format for every match.
@@ -64,6 +64,8 @@ Unzip each archive into its own empty folder and run the scripts from this skill
    - `--events` takes a JSON list like `[{"name": "Legacy Challenge, Dec 19", "start": "2026-12-19T21:00", "end": "2026-12-20T03:00"}]`, in the PC's local time. Build it from step 3's output. With `--events`, the Mulligans section also shows the mulligan rate by event.
 
 ## Growing the dashboard
+
+- **How you win** (`panels/p35_win_types.py`, configured in `dashboard/win_types.json`): for each of the user's decks listed there, it splits won games into a combo win and the fallback (for example, beatdown). A win counts as the combo when the user activated a source card targeting a given card at least `min` times on the game's last turn. The Welder-Cam deck counts Goblin Welder activations that target Sewer-veillance Cam (at least 3, that is more than 2). Early concessions fall into the fallback. To cover another deck, add an entry keyed by its `my_arch`. A panel that returns no blocks is left off the dashboard.
 
 The dashboard is meant to keep growing. When the user asks a new question about their data, answer it, and if it's something they'd want to keep seeing, add it as a panel.
 
@@ -113,6 +115,7 @@ Users correct calls by stating a rule, for example "Omniscience always means Omn
 - 2026-12: (Legacy) Removed Nadu / Cradle Control (Nadu is banned in Legacy); added Maverick (Lavinia, Collector Ouphe, GSZ, Karakas, Noble Hierarch). Added Infect (Glistener Elf, Blighted Agent, Inkmoth Nexus). Added Formidable Speaker as an Aluren Tell signal.
 - 2026-12: Added `analyze.py`, covering mulligans, play/draw and sideboard cards seen. Deck and sideboard naming use the card database. `parse_logs.py` now records per-game data.
 - 2026-12: (Legacy) Ninjas now settled by Ingenious Infiltrator or either Yuriko (Hope from the Shadows added); Spellstutter Sprite, Moon-Circuit Hacker and Changeling Outcast as strong signals.
+- 2026-12: parse_logs records turns and last-turn activations; added the "How you win" panel (Welder-Cam combo vs. beatdown); empty panels are skipped.
 - 2026-12: Dashboard: removed the mulligan-rate-by-day chart; mulligan rate by event shows only when `--events` is given.
 - 2026-12: (Premodern) Psychatog split into Dimir Psychatog and Gro-A-Tog: Quirion Dryad settles Gro-A-Tog, and Psychatog decks showing non-Dimir mana (WRG lands, City of Brass, Mox Diamond, Swords) are relabeled Gro-A-Tog. Relabels now apply at every confidence level.
 - 2026-12: Deck filters (`--my-arch`, `--mine`, `--not-mine`); `--combine` merges the decks the filtered matches actually used; chart animation off so every chart draws immediately. `--combine` weights versions by matches played; `--deck-has` limits the deck pool.

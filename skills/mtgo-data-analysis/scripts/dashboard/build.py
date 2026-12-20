@@ -48,7 +48,7 @@ def main():
     for title, fn in load_panels():
         try: blocks = fn(ctx)
         except Exception: blocks = [{'type': 'error', 'text': traceback.format_exc(limit=3)}]
-        sections.append({'title': title, 'blocks': blocks})
+        if blocks: sections.append({'title': title, 'blocks': blocks})  # a panel returning [] is skipped
     span = ' to '.join(x for x in [ctx['since'], ctx['until'] if ctx['until'] != '9999' else ''] if x) or 'all matches'
     meta = {'title': a('--title', 'MTGO ' + ctx['fmt'].capitalize() + ' dashboard'), 'span': span, 'built': datetime.datetime.now().strftime('%Y-%m-%d %H:%M'),
             'decks': sorted({m['deck']['name'] for m in ctx['matches']})}

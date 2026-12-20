@@ -1,0 +1,4 @@
+{
+ "_doc": "How each of your decks wins, for the 'How you win' panel. Keyed by your own archetype (my_arch). A won game counts as the combo when, on the game's last turn, you activated `source` targeting `target` at least `min` times; any other win is `otherwise`.",
+ "Sewer-Cam Combo": {"combo": "Welder-Cam combo", "source": "Goblin Welder", "target": "Sewer-veillance Cam", "min": 3, "otherwise": "Beatdown"}
+}
