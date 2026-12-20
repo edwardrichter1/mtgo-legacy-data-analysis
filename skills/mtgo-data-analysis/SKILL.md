@@ -65,6 +65,8 @@ Unzip each archive into its own empty folder and run the scripts from this skill
 
 ## Growing the dashboard
 
+- **Game length** (`panels/p45_game_length.py`): game win % by the turn the game ended (MTGO's turn count, both players' turns), with a dropdown to filter by opponent archetype. It uses the `filter_bar` block, which recomputes in the page, so reuse it for any "filter this chart by X" request.
+
 - **Against hate cards** (`panels/p65_hate_cards.py`, configured in `dashboard/hate_cards.json`): for each of the user's decks listed there, it shows their record in games 2 and 3 where the opponent showed each tracked card, compared with all games 2 and 3. When the user names a card to track, add it to that deck's list.
 
 - **How you win** (`panels/p35_win_types.py`, configured in `dashboard/win_types.json`): for each of the user's decks listed there, it splits won games into a combo win and the fallback (for example, beatdown). A win counts as the combo when the user activated a source card targeting a given card at least `min` times on the game's last turn. The Welder-Cam deck counts Goblin Welder activations that target Sewer-veillance Cam (at least 3, that is more than 2). Early concessions fall into the fallback. To cover another deck, add an entry keyed by its `my_arch`. A panel that returns no blocks is left off the dashboard.
@@ -117,6 +119,7 @@ Users correct calls by stating a rule, for example "Omniscience always means Omn
 - 2026-12: (Legacy) Removed Nadu / Cradle Control (Nadu is banned in Legacy); added Maverick (Lavinia, Collector Ouphe, GSZ, Karakas, Noble Hierarch). Added Infect (Glistener Elf, Blighted Agent, Inkmoth Nexus). Added Formidable Speaker as an Aluren Tell signal.
 - 2026-12: Added `analyze.py`, covering mulligans, play/draw and sideboard cards seen. Deck and sideboard naming use the card database. `parse_logs.py` now records per-game data.
 - 2026-12: (Legacy) Ninjas now settled by Ingenious Infiltrator or either Yuriko (Hope from the Shadows added); Spellstutter Sprite, Moon-Circuit Hacker and Changeling Outcast as strong signals.
+- 2026-12: Added the Game length panel with an in-page opponent filter (new `filter_bar` block).
 - 2026-12: Added the "Against hate cards" panel (games 2 and 3 vs. tracked opponent cards; Welder-Cam list starts with Leyline of the Void, Wrath of the Skies, Null Rod and common artifact hate).
 - 2026-12: parse_logs records turns and last-turn activations; added the "How you win" panel (Welder-Cam combo vs. beatdown); empty panels are skipped.
 - 2026-12: Dashboard: removed the mulligan-rate-by-day chart; mulligan rate by event shows only when `--events` is given.

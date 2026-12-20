@@ -17,6 +17,9 @@ Blocks:
    'horizontal': bool, 'stacked': bool, 'title', 'x_label' / 'y_label', 'max'}
   {'type': 'line', 'labels': [...], 'series': [...], 'title', 'y_label', 'max'}
   {'type': 'table', 'columns': [...], 'rows': [[...]], 'title'}
+  {'type': 'filter_bar', 'title', 'filter_label', 'groups': [...], 'buckets': [...],
+   'rows': [[group, bucket_index, 1 for a win / 0 for a loss], ...], 'y_label'}
+     -> a dropdown (All + groups) over a win % bar chart by bucket, recomputed in the page
   {'type': 'note', 'text': '...'}
 
 ctx: matches (each with games, arch, confidence, deck), db (card database or None),
@@ -99,8 +102,22 @@ function chart(b,box){
   const grid=css('--line'),ink2=css('--ink2'),ink=css('--ink'),card=css('--card');
   const val={stacked:!!b.stacked,max:b.max,beginAtZero:true,ticks:{color:ink2,precision:0},grid:{color:grid},border:{color:css('--axis')},title:{display:!!(b.x_label||b.y_label),text:horiz?b.x_label:b.y_label,color:ink2}};
   const cat={stacked:!!b.stacked,ticks:{color:ink,autoSkip:false,font:{size:12}},grid:{display:false},border:{display:false}};
-  new Chart(cv,{type:b.type==='line'?'line':'bar',data:{labels:b.labels,datasets:b.series.map(s=>({label:s.name,data:s.values,backgroundColor:s.color,borderColor:b.type==='line'?s.color:card,borderWidth:b.type==='line'?2:1,borderRadius:4,maxBarThickness:22,tension:.25}))},
+  return new Chart(cv,{type:b.type==='line'?'line':'bar',data:{labels:b.labels,datasets:b.series.map(s=>({label:s.name,data:s.values,backgroundColor:s.color,borderColor:b.type==='line'?s.color:card,borderWidth:b.type==='line'?2:1,borderRadius:4,maxBarThickness:22,tension:.25}))},
     options:{animation:false,indexAxis:horiz?'y':'x',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:horiz?{x:val,y:cat}:{x:cat,y:val}}});
+}
+function filterBar(b,box,id){
+  const row=el('div');row.style.cssText='display:flex;gap:10px;align-items:center;margin:4px 0 8px;font-size:13px;color:var(--ink2)';
+  const lab=el('label',null,b.filter_label||'Filter');lab.htmlFor=id;const sel=el('select');sel.id=id;
+  sel.style.cssText='font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:36px';
+  ['All'].concat(b.groups).forEach(g=>{const o=el('option',null,g);o.value=g;sel.appendChild(o)});
+  const sum=el('span');row.appendChild(lab);row.appendChild(sel);row.appendChild(sum);box.appendChild(row);
+  const calc=g=>{const w=b.buckets.map(()=>0),n=b.buckets.map(()=>0);b.rows.forEach(r=>{if(g==='All'||r[0]===g){n[r[1]]++;w[r[1]]+=r[2]}});return{w,n}};
+  const spec=g=>{const {w,n}=calc(g);return{labels:b.buckets.map((x,i)=>x+'  '+w[i]+'-'+(n[i]-w[i])),values:n.map((k,i)=>k?Math.round(100*w[i]/k):null),games:n.reduce((a,c)=>a+c,0),wins:w.reduce((a,c)=>a+c,0)}};
+  let s0=spec('All');
+  const ch=chart({type:'bar',labels:s0.labels,series:[{name:'Win %',values:s0.values,color:'#257de0'}],y_label:b.y_label,max:100,title:b.title},box);
+  const upd=()=>{const s1=spec(sel.value);ch.data.labels=s1.labels;ch.data.datasets[0].data=s1.values;ch.update();
+    sum.textContent=s1.games+' games, '+s1.wins+'-'+(s1.games-s1.wins);ch.canvas.setAttribute('aria-label',(b.title||'Chart')+', '+sel.value+': '+s1.labels.map((l,i)=>l+' '+(s1.values[i]??'n/a')+'%').join('; '))};
+  sel.onchange=upd;upd();
 }
 function table(b,box){
   const tw=el('div','tw'),t=el('table'),th=el('thead'),tr=el('tr'),tb=el('tbody');
@@ -117,6 +134,7 @@ D.sections.forEach(s=>{
     if(b.type==='kpis'){const g=el('div','kpis');b.items.forEach(k=>{const c=el('div','kpi');c.appendChild(el('div','l',k.label));c.appendChild(el('div','v',k.value));if(k.sub)c.appendChild(el('div','s',k.sub));g.appendChild(c)});sec.appendChild(g)}
     else if(b.type==='bar'||b.type==='line')chart(b,sec);
     else if(b.type==='table')table(b,sec);
+    else if(b.type==='filter_bar')filterBar(b,sec,'f'+n+'_'+Math.random().toString(36).slice(2,7));
     else if(b.type==='note')sec.appendChild(el('p','note',b.text));
     else if(b.type==='error')sec.appendChild(el('pre','err',b.text));
   });
