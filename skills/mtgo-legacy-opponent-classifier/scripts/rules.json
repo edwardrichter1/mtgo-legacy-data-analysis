@@ -1,0 +1,744 @@
+{
+ "_doc": "Each archetype: defining cards settle it (10 pts), strong signals 3 pts, supporting cards 1 pt. 'priority' breaks ties between defining cards: archetypes before the 'combo_cutoff' entry win outright (Certain).",
+ "combo_cutoff": "Energy",
+ "archetypes": {
+  "Doomsday": [
+   [
+    "Doomsday"
+   ],
+   [
+    "Thassa's Oracle",
+    "Edge of Autumn",
+    "Personal Tutor",
+    "Street Wraith"
+   ],
+   [
+    "Dark Ritual",
+    "Lotus Petal",
+    "Consider",
+    "Lion's Eye Diamond"
+   ]
+  ],
+  "Omni-Tell": [
+   [
+    "Omniscience"
+   ],
+   [
+    "Show and Tell",
+    "Stock Up"
+   ],
+   [
+    "Emrakul, the Aeons Torn",
+    "Lórien Revealed",
+    "Cavern of Souls"
+   ]
+  ],
+  "Aluren Tell": [
+   [
+    "Aluren",
+    "Acererak the Archlich"
+   ],
+   [
+    "Cavern Harpy",
+    "Shadow Prowler",
+    "Baleful Strix",
+    "Recruiter of the Guard",
+    "Undercity Informer",
+    "Formidable Speaker"
+   ],
+   [
+    "Show and Tell",
+    "Atraxa, Grand Unifier",
+    "Imperial Recruiter"
+   ]
+  ],
+  "Sneak and Show": [
+   [
+    "Sneak Attack"
+   ],
+   [
+    "Show and Tell",
+    "Emrakul, the Aeons Torn"
+   ],
+   [
+    "Griselbrand",
+    "Atraxa, Grand Unifier",
+    "Lotus Petal",
+    "Ancient Tomb",
+    "Stock Up",
+    "Hedge Maze"
+   ]
+  ],
+  "Reanimator": [
+   [
+    "Reanimate",
+    "Animate Dead",
+    "Exhume",
+    "Shallow Grave"
+   ],
+   [
+    "Entomb",
+    "Archon of Cruelty",
+    "Griselbrand",
+    "Faithless Looting",
+    "Unmask"
+   ],
+   [
+    "Atraxa, Grand Unifier",
+    "Dark Ritual",
+    "Lotus Petal",
+    "Thoughtseize"
+   ]
+  ],
+  "Dredge": [
+   [
+    "Ichorid",
+    "Prized Amalgam",
+    "Stinkweed Imp",
+    "Golgari Grave-Troll",
+    "Creeping Chill"
+   ],
+   [
+    "Narcomoeba",
+    "Dread Return",
+    "Cabal Therapy",
+    "Shambling Shell"
+   ],
+   [
+    "Lion's Eye Diamond",
+    "Faithless Looting"
+   ]
+  ],
+  "Hogaak Moonshadow": [
+   [
+    "Hogaak, Arisen Necropolis",
+    "Stitcher's Supplier"
+   ],
+   [
+    "Moonshadow",
+    "Poxwalkers"
+   ],
+   [
+    "Unearth"
+   ]
+  ],
+  "Oops! All Spells": [
+   [
+    "Balustrade Spy",
+    "Undercity Informer",
+    "Agadeem's Awakening"
+   ],
+   [
+    "Narcomoeba",
+    "Dread Return",
+    "Pact of Negation",
+    "Thassa's Oracle"
+   ],
+   [
+    "Lotus Petal",
+    "Elvish Spirit Guide",
+    "Simian Spirit Guide"
+   ]
+  ],
+  "Storm": [
+   [
+    "Tendrils of Agony",
+    "Burning Wish",
+    "Infernal Tutor",
+    "Ad Nauseam",
+    "Beseech the Mirror",
+    "Necrodominance",
+    "Empty the Warrens",
+    "Grapeshot",
+    "Rite of Flame"
+   ],
+   [
+    "Gamble",
+    "Cabal Ritual",
+    "Echo of Eons",
+    "Wishclaw Talisman"
+   ],
+   [
+    "Dark Ritual",
+    "Lion's Eye Diamond",
+    "Lotus Petal",
+    "Chrome Mox",
+    "Mox Opal"
+   ]
+  ],
+  "Cephalid Breakfast": [
+   [
+    "Cephalid Illusionist",
+    "Nomads en-Kor"
+   ],
+   [
+    "Hexing Squelcher",
+    "Shuko"
+   ],
+   [
+    "Thassa's Oracle"
+   ]
+  ],
+  "Belcher": [
+   [
+    "Goblin Charbelcher"
+   ],
+   [],
+   [
+    "Elvish Spirit Guide",
+    "Simian Spirit Guide"
+   ]
+  ],
+  "Painter": [
+   [
+    "Painter's Servant",
+    "Grindstone"
+   ],
+   [
+    "Imperial Recruiter",
+    "Goblin Engineer",
+    "Fury"
+   ],
+   [
+    "Goblin Welder",
+    "Ancient Tomb"
+   ]
+  ],
+  "Sewer-Cam Combo": [
+   [
+    "Sewer-veillance Cam",
+    "Pinnacle Emissary",
+    "Kappa Cannoneer"
+   ],
+   [
+    "Emry, Lurker of the Loch",
+    "Sink into Stupor"
+   ],
+   [
+    "Goblin Welder",
+    "Mox Opal",
+    "Urza's Saga"
+   ]
+  ],
+  "Mystic Forge Combo": [
+   [
+    "Mystic Forge"
+   ],
+   [
+    "Grim Monolith",
+    "Manifold Key",
+    "Candelabra of Tawnos"
+   ],
+   [
+    "The One Ring",
+    "Lotus Petal"
+   ]
+  ],
+  "Tron": [
+   [
+    "Urza's Tower",
+    "Urza's Mine",
+    "Urza's Power Plant"
+   ],
+   [
+    "Ugin, Eye of the Storms",
+    "Karn, the Great Creator",
+    "Grim Monolith"
+   ],
+   [
+    "The One Ring",
+    "Expedition Map"
+   ]
+  ],
+  "Cloudpost": [
+   [
+    "Cloudpost",
+    "Glimmerpost"
+   ],
+   [
+    "Primeval Titan",
+    "Amulet of Vigor"
+   ],
+   [
+    "Karn, the Great Creator",
+    "Ugin, Eye of the Storms",
+    "Kozilek's Command"
+   ]
+  ],
+  "Eldrazi": [
+   [
+    "Eldrazi Temple",
+    "Thought-Knot Seer",
+    "Reality Smasher",
+    "Eldrazi Linebreaker",
+    "Matter Reshaper",
+    "Kozilek's Command",
+    "Glaring Fleshraker"
+   ],
+   [
+    "Chalice of the Void",
+    "Eye of Ugin"
+   ],
+   [
+    "Ancient Tomb",
+    "Cavern of Souls",
+    "Lotus Petal"
+   ]
+  ],
+  "Lands": [
+   [
+    "Exploration",
+    "Life from the Loam"
+   ],
+   [
+    "Crop Rotation",
+    "Mox Diamond",
+    "Maze of Ith",
+    "Thespian's Stage",
+    "Dark Depths",
+    "Ghost Quarter"
+   ],
+   [
+    "Wasteland",
+    "Boseiju, Who Endures",
+    "The Tabernacle at Pendrell Vale"
+   ]
+  ],
+  "Loam Pox": [
+   [
+    "Smallpox"
+   ],
+   [
+    "Life from the Loam",
+    "Malevolent Rumble"
+   ],
+   [
+    "Mox Diamond"
+   ]
+  ],
+  "Depths": [
+   [
+    "Dark Depths"
+   ],
+   [
+    "Thespian's Stage",
+    "Elvish Reclaimer",
+    "Hexdrinker"
+   ],
+   [
+    "Green Sun's Zenith",
+    "Crop Rotation"
+   ]
+  ],
+  "Energy": [
+   [
+    "Ocelot Pride",
+    "Ajani, Nacatl Pariah",
+    "Amped Raptor",
+    "Guide of Souls",
+    "Galvanic Discharge",
+    "Static Prison"
+   ],
+   [
+    "Voice of Victory",
+    "Phlage, Titan of Fire's Fury",
+    "Ajani, Nacatl Avenger",
+    "Seasoned Pyromancer"
+   ],
+   [
+    "Lightning Bolt",
+    "Swords to Plowshares"
+   ]
+  ],
+  "Death and Taxes": [
+   [
+    "Thalia, Guardian of Thraben",
+    "Recruiter of the Guard",
+    "Mother of Runes",
+    "Flickerwax",
+    "Palace Jailer",
+    "Overlord of the Balemurk",
+    "Anointed Peacekeeper",
+    "Archon of Emeria",
+    "Adeline, Resplendent Cathar",
+    "Skyclave Apparition"
+   ],
+   [
+    "Karakas",
+    "Aether Vial",
+    "Solitude",
+    "Stoneforge Mystic",
+    "Phelia, Exuberant Shepherd",
+    "White Orchid Phantom",
+    "Flickerwisp",
+    "Kaldra Compleat"
+   ],
+   [
+    "Swords to Plowshares",
+    "Plains"
+   ]
+  ],
+  "Dimir Tempo": [
+   [
+    "Nethergoyf",
+    "Barrowgoyf"
+   ],
+   [
+    "Murktide Regent",
+    "Kaito, Bane of Nightmares",
+    "Fatal Push",
+    "Brazen Borrower",
+    "Bitter Triumph",
+    "Hymn to Tourach"
+   ],
+   [
+    "Orcish Bowmasters",
+    "Tamiyo, Inquisitive Student",
+    "Daze",
+    "Thoughtseize",
+    "Underground Sea"
+   ]
+  ],
+  "Izzet Delver": [
+   [
+    "Delver of Secrets",
+    "Dragon's Rage Channeler"
+   ],
+   [
+    "Lightning Bolt",
+    "Unholy Heat",
+    "Murktide Regent",
+    "Volcanic Island",
+    "Pyroblast",
+    "Stormchaser's Talent",
+    "Cori-Steel Cutter"
+   ],
+   [
+    "Daze",
+    "Brazen Borrower",
+    "Mishra's Bauble"
+   ]
+  ],
+  "Death's Shadow": [
+   [
+    "Death's Shadow"
+   ],
+   [
+    "Street Wraith",
+    "Murktide Regent"
+   ],
+   [
+    "Thoughtseize",
+    "Daze"
+   ]
+  ],
+  "Stiflenought": [
+   [
+    "Phyrexian Dreadnought"
+   ],
+   [
+    "Stifle"
+   ],
+   []
+  ],
+  "Jeskai/Azorius Tempo": [
+   [
+    "Quantum Riddler"
+   ],
+   [
+    "Stifle",
+    "Phelia, Exuberant Shepherd",
+    "Swords to Plowshares",
+    "Tundra"
+   ],
+   [
+    "Tamiyo, Inquisitive Student",
+    "Daze",
+    "Lightning Bolt"
+   ]
+  ],
+  "Beanstalk Control": [
+   [
+    "Up the Beanstalk",
+    "Uro, Titan of Nature's Wrath",
+    "Leyline Binding"
+   ],
+   [
+    "Wrath of the Skies",
+    "Teferi, Time Raveler",
+    "Solitude"
+   ],
+   [
+    "Swords to Plowshares",
+    "Force of Will"
+   ]
+  ],
+  "Control (Jace/Teferi)": [
+   [
+    "Jace, the Mind Sculptor",
+    "Supreme Verdict",
+    "Terminus"
+   ],
+   [
+    "Teferi, Time Raveler",
+    "Snapcaster Mage",
+    "Back to Basics"
+   ],
+   [
+    "Swords to Plowshares",
+    "Force of Will"
+   ]
+  ],
+  "Red Stompy / Initiative": [
+   [
+    "Trinisphere",
+    "Fury",
+    "Magus of the Moon",
+    "Broadside Bombardiers",
+    "Seasoned Dungeoneer",
+    "White Plume Adventurer",
+    "Archon of Coronation",
+    "Laelia, the Blade Reforged",
+    "Fable of the Mirror-Breaker",
+    "Blood Moon"
+   ],
+   [
+    "City of Traitors",
+    "Chalice of the Void",
+    "Chrome Mox"
+   ],
+   [
+    "Ancient Tomb",
+    "Simian Spirit Guide",
+    "The One Ring"
+   ]
+  ],
+  "Elves": [
+   [
+    "Allosaurus Shepherd",
+    "Badgermole Cub",
+    "Heritage Druid",
+    "Nettle Sentinel",
+    "Glimpse of Nature",
+    "Natural Order",
+    "Craterhoof Behemoth",
+    "Quirion Ranger",
+    "Elvish Visionary"
+   ],
+   [
+    "Gaea's Cradle",
+    "Green Sun's Zenith",
+    "Wirewood Symbiote"
+   ],
+   [
+    "Llanowar Elves",
+    "Birds of Paradise"
+   ]
+  ],
+  "Goblins": [
+   [
+    "Goblin Lackey",
+    "Goblin Matron",
+    "Muxus, Goblin Grandee",
+    "Goblin Ringleader",
+    "Goblin Warchief"
+   ],
+   [
+    "Aether Vial"
+   ],
+   []
+  ],
+  "Merfolk": [
+   [
+    "Lord of Atlantis",
+    "Master of the Pearl Trident",
+    "Silvergill Adept",
+    "Merrow Reejerey"
+   ],
+   [
+    "Aether Vial"
+   ],
+   []
+  ],
+  "Creative Technique": [
+   [
+    "Creative Technique",
+    "Violent Outburst",
+    "Apex Devastator",
+    "Shardless Agent"
+   ],
+   [],
+   []
+  ],
+  "Ninjas": [
+   [
+    "Yuriko, the Tiger's Shadow"
+   ],
+   [],
+   []
+  ],
+  "Nic Fit": [
+   [
+    "Veteran Explorer"
+   ],
+   [],
+   []
+  ],
+  "Burn": [
+   [
+    "Price of Progress",
+    "Eidolon of the Great Revel",
+    "Fireblast",
+    "Lava Spike",
+    "Boltwave"
+   ],
+   [
+    "Lightning Bolt",
+    "Chain Lightning"
+   ],
+   []
+  ],
+  "Affinity / Saga": [
+   [
+    "Urza's Saga"
+   ],
+   [
+    "Mox Opal",
+    "Thought Monitor",
+    "Urza's Workshop",
+    "Cranial Plating",
+    "Patchwork Automaton"
+   ],
+   [
+    "Chalice of the Void"
+   ]
+  ],
+  "Stoneblade": [
+   [
+    "Batterskull",
+    "Kaldra Compleat"
+   ],
+   [
+    "Stoneforge Mystic"
+   ],
+   [
+    "Swords to Plowshares"
+   ]
+  ],
+  "Infect": [
+   [
+    "Glistener Elf",
+    "Blighted Agent",
+    "Inkmoth Nexus",
+    "Plague Stinger"
+   ],
+   [
+    "Invigorate",
+    "Berserk",
+    "Become Immense",
+    "Vines of Vastwood",
+    "Mutagenic Growth"
+   ],
+   [
+    "Noble Hierarch",
+    "Force of Vigor",
+    "Tropical Island"
+   ]
+  ],
+  "Maverick": [
+   [
+    "Lavinia, Azorius Renegade",
+    "Collector Ouphe",
+    "Sylvan Safekeeper"
+   ],
+   [
+    "Green Sun's Zenith",
+    "Karakas",
+    "Noble Hierarch",
+    "Endurance",
+    "Hexdrinker",
+    "Mother of Runes"
+   ],
+   [
+    "Swords to Plowshares",
+    "Force of Vigor",
+    "Wasteland",
+    "Ignoble Hierarch"
+   ]
+  ]
+ },
+ "priority": [
+  "Aluren Tell",
+  "Omni-Tell",
+  "Doomsday",
+  "Cephalid Breakfast",
+  "Oops! All Spells",
+  "Hogaak Moonshadow",
+  "Dredge",
+  "Storm",
+  "Belcher",
+  "Painter",
+  "Sewer-Cam Combo",
+  "Mystic Forge Combo",
+  "Sneak and Show",
+  "Reanimator",
+  "Loam Pox",
+  "Lands",
+  "Depths",
+  "Tron",
+  "Cloudpost",
+  "Creative Technique",
+  "Stiflenought",
+  "Elves",
+  "Goblins",
+  "Merfolk",
+  "Ninjas",
+  "Nic Fit",
+  "Infect",
+  "Energy",
+  "Death's Shadow",
+  "Eldrazi",
+  "Red Stompy / Initiative",
+  "Beanstalk Control",
+  "Jeskai/Azorius Tempo",
+  "Maverick",
+  "Death and Taxes",
+  "Burn",
+  "Izzet Delver",
+  "Dimir Tempo",
+  "Control (Jace/Teferi)",
+  "Stoneblade",
+  "Affinity / Saga"
+ ],
+ "color_heuristics": {
+  "_doc": "Used only when no defining card was seen. Needs card colours: from cardinfo.json if present, else from basic/dual lands the opponent played.",
+  "mono_white_creatures": "Death and Taxes",
+  "blue_black_tempo_cards": {
+   "colors": [
+    "UB",
+    "U",
+    "B"
+   ],
+   "cards": [
+    "Orcish Bowmasters",
+    "Tamiyo, Inquisitive Student",
+    "Daze",
+    "Thoughtseize",
+    "Fatal Push"
+   ],
+   "archetype": "Dimir Tempo"
+  },
+  "izzet_cards": {
+   "colors": [
+    "UR",
+    "R"
+   ],
+   "cards": [
+    "Lightning Bolt",
+    "Daze",
+    "Pyroblast"
+   ],
+   "archetype": "Izzet Delver"
+  }
+ }
+}

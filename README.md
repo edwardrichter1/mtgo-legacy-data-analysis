@@ -1,0 +1,58 @@
+# MTGO Legacy data analysis
+
+Claude skills for analyzing your own Magic Online (MTGO) Legacy matches. The skills read the game logs MTGO saves on your PC.
+
+## Skills
+
+### `mtgo-legacy-opponent-classifier`
+
+This skill parses MTGO's `Match_GameLog_*.dat` files and works out which Legacy archetype each opponent was on. It gives you:
+
+- Every match with the opponent, result and game score
+- The opponent's archetype, a confidence level (Certain, Likely, Probable or Guess), and the cards behind the call
+- Whether each match was part of a league or a challenge, read from `mtgo_game_history`
+- Your win rates by matchup
+
+The archetype rules live in [`scripts/rules.json`](skills/mtgo-legacy-opponent-classifier/scripts/rules.json). Each archetype has three card lists: defining cards that settle the call, strong signals, and supporting cards. The names follow [MTGGoldfish's Legacy metagame](https://www.mtggoldfish.com/metagame/legacy). Corrections and new archetypes are welcome; see the change log in [`SKILL.md`](skills/mtgo-legacy-opponent-classifier/SKILL.md).
+
+## Finding your MTGO data (Windows)
+
+1. Paste `%LOCALAPPDATA%\Apps\2.0` into File Explorer's address bar.
+2. Search for `Match_GameLog`.
+3. The folder that holds those files looks like this:
+   ```
+   ...\Apps\2.0\Data\<RANDOM_1>\<RANDOM_2>\mtgo..tion_<HASH>\Data\AppFiles\<USER_FOLDER_ID>\
+   ```
+4. Zip that folder.
+
+## Installing
+
+**Claude Code:** clone this repo and copy (or symlink) the skill folder into your skills directory:
+```bash
+git clone https://github.com/edwardrichter1/mtgo-legacy-data-analysis
+cp -r mtgo-legacy-data-analysis/skills/mtgo-legacy-opponent-classifier ~/.claude/skills/
+```
+If you symlink instead of copying, a `git pull` keeps the skill up to date.
+
+**Claude app:** zip the `skills/mtgo-legacy-opponent-classifier` folder and upload it as a skill in Settings.
+
+## Using the skill
+
+Attach your zipped AppFiles folder and ask something like "What did I play against in my last league?" Claude will ask for your MTGO username, which it uses to tell your plays from your opponent's.
+
+## Running the scripts yourself
+
+The scripts need Python 3.8 or later and nothing else.
+
+```bash
+cd skills/mtgo-legacy-opponent-classifier
+python3 scripts/parse_logs.py /path/to/AppFiles matches.json --me YOUR_MTGO_USERNAME
+python3 scripts/classify.py matches.json classified.json
+python3 scripts/event_history.py /path/to/AppFiles/mtgo_game_history
+```
+
+## Limits
+
+- The logs only show public information. Hidden cards appear only when something reveals them.
+- League groupings are inferred from the order you played matches in. Challenges are labeled directly in the history file.
+- MTGO updates can change the log format or the folder names.
