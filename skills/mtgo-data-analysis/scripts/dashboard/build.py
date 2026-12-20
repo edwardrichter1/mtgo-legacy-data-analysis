@@ -100,7 +100,7 @@ function chart(b,box){
   const val={stacked:!!b.stacked,max:b.max,beginAtZero:true,ticks:{color:ink2,precision:0},grid:{color:grid},border:{color:css('--axis')},title:{display:!!(b.x_label||b.y_label),text:horiz?b.x_label:b.y_label,color:ink2}};
   const cat={stacked:!!b.stacked,ticks:{color:ink,autoSkip:false,font:{size:12}},grid:{display:false},border:{display:false}};
   new Chart(cv,{type:b.type==='line'?'line':'bar',data:{labels:b.labels,datasets:b.series.map(s=>({label:s.name,data:s.values,backgroundColor:s.color,borderColor:b.type==='line'?s.color:card,borderWidth:b.type==='line'?2:1,borderRadius:4,maxBarThickness:22,tension:.25}))},
-    options:{indexAxis:horiz?'y':'x',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:horiz?{x:val,y:cat}:{x:cat,y:val}}});
+    options:{animation:false,indexAxis:horiz?'y':'x',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:horiz?{x:val,y:cat}:{x:cat,y:val}}});
 }
 function table(b,box){
   const tw=el('div','tw'),t=el('table'),th=el('thead'),tr=el('tr'),tb=el('tbody');

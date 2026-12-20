@@ -55,7 +55,8 @@ Unzip each archive into its own empty folder and run the scripts from this skill
    - This covers one format's record, matchups, mulligans, play/draw and sideboard cards. `--format` defaults to legacy.
    - With `--carddb`, each match is matched to the user's saved deck in that format that best fits the cards they showed. Matches with no matching deck are dropped.
    - Without `--carddb`, every match of that format in the date range is counted, and the deck and sideboard sections are skipped.
-   - A saved deck file only keeps its latest version. When two lists differ by a few cards, matches split between them arbitrarily. Use `--deck <name part> --combine` to treat every version as one deck.
+   - A saved deck file only keeps its latest version. When two lists differ by a few cards, matches split between them arbitrarily. Use `--combine` to treat every saved deck those matches used as one deck, and add `--deck <name part>` to limit it by name.
+   - To focus on one of the user's decks, filter with `--my-arch <name>` (the user's own archetype from classify), `--mine CARD,CARD` (they showed any of these), and `--not-mine CARD,CARD` (to drop a sister list). For example, Hermit Full English Breakfast is `--format premodern --my-arch Hermit --not-mine "Phyrexian Dreadnought,Sutured Ghoul"`, which excludes Angry Hermit.
 
 5. **Dashboard:** `python3 -I scripts/dashboard/build.py classified.json --appfiles <folder> --carddb <CardDataSource folder> --format <format> [--since ...] [--deck NAME --combine] [--events events.json] --title "..." --out dashboard.html`
    - The output is one self-contained HTML file that opens in any browser. Rebuild it from scratch whenever new data comes in.
@@ -112,6 +113,7 @@ Users correct calls by stating a rule, for example "Omniscience always means Omn
 - 2026-12: (Legacy) Removed Nadu / Cradle Control (Nadu is banned in Legacy); added Maverick (Lavinia, Collector Ouphe, GSZ, Karakas, Noble Hierarch). Added Infect (Glistener Elf, Blighted Agent, Inkmoth Nexus). Added Formidable Speaker as an Aluren Tell signal.
 - 2026-12: Added `analyze.py`, covering mulligans, play/draw and sideboard cards seen. Deck and sideboard naming use the card database. `parse_logs.py` now records per-game data.
 - 2026-12: (Legacy) Ninjas now settled by Ingenious Infiltrator or either Yuriko (Hope from the Shadows added); Spellstutter Sprite, Moon-Circuit Hacker and Changeling Outcast as strong signals.
+- 2026-12: Deck filters (`--my-arch`, `--mine`, `--not-mine`); `--combine` merges the decks the filtered matches actually used; chart animation off so every chart draws immediately.
 - 2026-12: Renamed to mtgo-data-analysis; rules split per format (`rules/legacy.json`, `rules/premodern.json`, `rules/formats.json`). Format is detected per match from saved decks; Hula Hoop maps to Premodern. Premodern rules built from MTGGoldfish's Premodern metagame and the user's opponents. Added `my_arch` and a "Your decks" dashboard panel.
 - 2026-12: Added the panel-based HTML dashboard (`scripts/dashboard/`). Panels: overview, matchups, game 1 vs. games 2 and 3, mulligans (by hand size and by event), play/draw, sideboard cards, all matches.
 
