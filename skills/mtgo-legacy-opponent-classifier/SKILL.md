@@ -1,6 +1,6 @@
 ---
 name: mtgo-legacy-opponent-classifier
-description: Analyze Magic Online (MTGO) Legacy game logs - classify each opponent's archetype and report results, matchups, leagues vs challenges, mulligans, play/draw and sideboard cards.
+description: Analyze Magic Online (MTGO) Legacy game logs - classify each opponent's archetype and report results, matchups, leagues vs challenges, mulligans, play/draw and sideboard cards, and build an extensible HTML dashboard.
 ---
 
 # MTGO Legacy opponent classifier
@@ -54,6 +54,21 @@ Unzip each archive into its own empty folder and run the scripts from this skill
    - Without `--carddb`, every match in the date range is counted, and the deck and sideboard sections are skipped. In that case, filter to Legacy with `--since`.
    - A saved deck file only keeps its latest version. When two lists differ by a few cards, matches split between them arbitrarily. Use `--deck <name part> --combine` to treat every version as one deck.
 
+5. **Dashboard:** `python3 -I scripts/dashboard/build.py classified.json --appfiles <folder> --carddb <CardDataSource folder> [--since ...] [--deck NAME --combine] [--events events.json] --title "..." --out dashboard.html`
+   - The output is one self-contained HTML file that opens in any browser. Rebuild it from scratch whenever new data comes in.
+   - `--events` takes a JSON list like `[{"name": "Legacy Challenge, Dec 19", "start": "2026-12-19T21:00", "end": "2026-12-20T03:00"}]`, in the PC's local time. Build it from step 3's output. Matches outside every window are grouped by date.
+
+## Growing the dashboard
+
+The dashboard is meant to keep growing. When the user asks a new question about their data, answer it, and if it's something they'd want to keep seeing, add it as a panel.
+
+- Every `scripts/dashboard/panels/p<NN>_<name>.py` file becomes a section, in name order. To add one, create a new file; `build.py` doesn't change. A panel that raises an error shows the traceback in its own section without breaking the rest.
+- A panel defines `TITLE` and `build(ctx)`, which returns a list of blocks: `kpis`, `bar` (optionally horizontal or stacked), `line`, `table` (sortable) or `note`. The `build.py` docstring has the exact shapes.
+- `ctx['matches']` is the match list after filtering, and each match has `games`, `arch`, `confidence` and `deck`. `ctx['db']` is the card database, `ctx['events']` holds the event windows, and `panels/_common.py` has helpers (`rec`, `pct`, `fmt_rec`, `finished_games`, `by`, `event_of`) and colors (`WIN`, `LOSS`, `ACCENT`).
+- If a new question needs data the parser doesn't capture yet, such as damage, turn counts or specific cards cast, extend `parse_logs.py` to record it per game first. Then add the panel.
+- Rebuild, look at the result (for example with a Playwright screenshot), then commit the new panel to the repo with a line in the change log.
+- Keep notes about samples honest: most matchups have only a few matches.
+
 ### What the report measures
 - **Mulligans:** the user's mulligan rate, average hand size, and record by hand size kept (7, 6, 5). The rate is also split by deck and day, and compared with the opponents' mulligan rate as a baseline. To compare events (leagues vs. a challenge), slice by the event times from step 3.
 - **Play/draw:** the record on the play vs. the draw, how often the user was on the play in game 1 (the die roll) vs. later games, and both splits by matchup.
@@ -83,6 +98,7 @@ Users correct calls by stating a rule, for example "Omniscience always means Omn
 - 2026-10: Built from MTGGoldfish's Legacy metagame. Omniscience → Omni-Tell; Aluren or Acererak → Aluren Tell, which wins over Omni-Tell; mono-white creatures → Death and Taxes; energy creatures → Energy. Shuko moved to Nadu/Cephalid. Death's Shadow added; Cori-Steel Cutter folded into Izzet Delver. Hedge Maze and Stock Up added as Sneak and Show support. Rakdos Tempo relabel added.
 - 2026-12: Removed Nadu / Cradle Control (Nadu is banned in Legacy); added Maverick (Lavinia, Collector Ouphe, GSZ, Karakas, Noble Hierarch). Added Infect (Glistener Elf, Blighted Agent, Inkmoth Nexus). Added Formidable Speaker as an Aluren Tell signal.
 - 2026-12: Added `analyze.py`, covering mulligans, play/draw and sideboard cards seen. Deck and sideboard naming use the card database. `parse_logs.py` now records per-game data.
+- 2026-12: Added the panel-based HTML dashboard (`scripts/dashboard/`). Panels: overview, matchups, game 1 vs. games 2 and 3, mulligans (by hand size and by event), play/draw, sideboard cards, all matches.
 
 ## Reporting
 

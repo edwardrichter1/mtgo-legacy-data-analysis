@@ -14,6 +14,7 @@ This skill parses MTGO's `Match_GameLog_*.dat` files and works out which Legacy 
 - Your win rates by matchup
 - Mulligans: how often you mulliganed, the hand size you kept, and your record on seven vs. six vs. five, compared with your opponents
 - Play/draw: your record on the play vs. on the draw, overall and by matchup
+- A dashboard: one HTML file with charts for all of the above, rebuilt whenever you add data. Each section is a small panel file in `scripts/dashboard/panels/`, so you can add new analyses without touching the rest.
 - Sideboard cards: for each card in your saved sideboard, the games 2 and 3 where it showed up and your record in them. MTGO doesn't log sideboarding, so this is your record when a card was seen, not when it was brought in.
 
 The archetype rules live in [`scripts/rules.json`](skills/mtgo-legacy-opponent-classifier/scripts/rules.json). Each archetype has three card lists: defining cards that settle the call, strong signals, and supporting cards. The names follow [MTGGoldfish's Legacy metagame](https://www.mtggoldfish.com/metagame/legacy). Corrections and new archetypes are welcome; see the change log in [`SKILL.md`](skills/mtgo-legacy-opponent-classifier/SKILL.md).
@@ -55,7 +56,11 @@ python3 scripts/classify.py matches.json classified.json
 python3 scripts/event_history.py /path/to/AppFiles/mtgo_game_history
 python3 scripts/analyze.py classified.json --appfiles /path/to/AppFiles \
     --carddb /path/to/CardDataSource --since 2026-12-01 --out report.md
+python3 scripts/dashboard/build.py classified.json --appfiles /path/to/AppFiles \
+    --carddb /path/to/CardDataSource --since 2026-12-01 --out dashboard.html
 ```
+
+To add a dashboard section, drop a `p<NN>_<name>.py` file into `scripts/dashboard/panels/` that defines `TITLE` and `build(ctx)`. The docstring in `build.py` lists the block types.
 
 To treat every saved version of a deck as one deck, add `--deck <part of the deck name> --combine`.
 

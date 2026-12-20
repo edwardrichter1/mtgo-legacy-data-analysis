@@ -76,22 +76,25 @@ def fmt_rec(w, l):
 
 def pct(a, b): return f"{round(100*a/b)}%" if b else "n/a"
 
-def main():
-    rows = json.load(open(sys.argv[1]))
-    folder = arg('--appfiles'); fmt = arg('--format', 'CLEGACY')
+def prepare(argv):
+    """Load, filter and deck-match matches. Shared by analyze.py and the dashboard.
+    argv: [classified.json, --appfiles X, --carddb Y, --since, --until, --deck, --combine, --format]"""
+    a = lambda k, d=None: argv[argv.index(k)+1] if k in argv else d
+    rows = json.load(open(argv[0]))
+    folder = a('--appfiles'); fmt = a('--format', 'CLEGACY')
     if not folder: sys.exit('Pass --appfiles <AppFiles folder> so saved decks can be read.')
-    db = load_carddb(arg('--carddb')) if arg('--carddb') else None
+    db = load_carddb(a('--carddb')) if a('--carddb') else None
     decks = load_decks(folder, fmt) if db else []
     for d in decks: name_deck(d, db)
-    if arg('--deck'): decks = [d for d in decks if arg('--deck').lower() in (d['name'] or '').lower()]
-    if '--combine' in sys.argv and decks:
-        c = dict(name=arg('--deck', 'combined') + ' (all versions)', ts=max(d['ts'] for d in decks),
+    if a('--deck'): decks = [d for d in decks if a('--deck').lower() in (d['name'] or '').lower()]
+    if '--combine' in argv and decks:
+        c = dict(name=a('--deck', 'combined') + ' (all versions)', ts=max(d['ts'] for d in decks),
                  main=collections.Counter(), side=collections.Counter(), main_n=collections.Counter(), side_n=collections.Counter())
         for d in decks:
             for k in ('main_n', 'side_n'):
                 for n, q in d[k].items(): c[k][n] = max(c[k][n], q)
         decks = [c]
-    since, until = arg('--since', ''), arg('--until', '9999')
+    since, until = a('--since', ''), a('--until', '9999')
     M = []
     for r in rows:
         if not (since <= r['start'][:10] <= until): continue
@@ -101,6 +104,11 @@ def main():
             r['deck'] = d
         else: r['deck'] = dict(name='(no card database)', main_n={}, side_n={})
         M.append(r)
+    return dict(matches=M, db=db, fmt=fmt, since=since, until=until, decks=decks)
+
+def main():
+    ctx = prepare(sys.argv[1:])
+    M, db, fmt, since, until = ctx['matches'], ctx['db'], ctx['fmt'], ctx['since'], ctx['until']
     out = []; J = {}
     P = out.append
     done = [r for r in M if r['result'] != 'unfinished']
