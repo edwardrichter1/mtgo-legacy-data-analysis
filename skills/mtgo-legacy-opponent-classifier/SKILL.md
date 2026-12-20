@@ -99,6 +99,7 @@ Users correct calls by stating a rule, for example "Omniscience always means Omn
 - 2026-10: Built from MTGGoldfish's Legacy metagame. Omniscience → Omni-Tell; Aluren or Acererak → Aluren Tell, which wins over Omni-Tell; mono-white creatures → Death and Taxes; energy creatures → Energy. Shuko moved to Nadu/Cephalid. Death's Shadow added; Cori-Steel Cutter folded into Izzet Delver. Hedge Maze and Stock Up added as Sneak and Show support. Rakdos Tempo relabel added.
 - 2026-12: Removed Nadu / Cradle Control (Nadu is banned in Legacy); added Maverick (Lavinia, Collector Ouphe, GSZ, Karakas, Noble Hierarch). Added Infect (Glistener Elf, Blighted Agent, Inkmoth Nexus). Added Formidable Speaker as an Aluren Tell signal.
 - 2026-12: Added `analyze.py`, covering mulligans, play/draw and sideboard cards seen. Deck and sideboard naming use the card database. `parse_logs.py` now records per-game data.
+- 2026-12: Ninjas now settled by Ingenious Infiltrator or either Yuriko (Hope from the Shadows added); Spellstutter Sprite, Moon-Circuit Hacker and Changeling Outcast as strong signals.
 - 2026-12: Added the panel-based HTML dashboard (`scripts/dashboard/`). Panels: overview, matchups, game 1 vs. games 2 and 3, mulligans (by hand size and by event), play/draw, sideboard cards, all matches.
 
 ## Reporting
