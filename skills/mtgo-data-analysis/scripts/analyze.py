@@ -2,7 +2,7 @@ r"""Match report: record, matchups, mulligans, play/draw and sideboard cards.
 Usage:
   python3 -I analyze.py <classified.json> --appfiles <AppFiles folder>
       [--carddb <CardDataSource folder>] [--since YYYY-MM-DD] [--until YYYY-MM-DD] [--deck NAME_SUBSTRING]
-      [--my-arch NAME] [--mine CARD,CARD] [--not-mine CARD,CARD] [--combine] [--format legacy|premodern|...] [--out report.md] [--json report.json]
+      [--deck-has CARD,CARD] [--my-arch NAME] [--mine CARD,CARD] [--not-mine CARD,CARD] [--combine] [--format legacy|premodern|...] [--out report.md] [--json report.json]
 
 Saved decks (grouping *.xml) list cards by catalog ID, which the game logs don't use,
 so naming them needs MTGO's card database: the CardDataSource folder next to AppFiles
@@ -14,7 +14,8 @@ latest version, so matches played with an older, since-edited list are matched t
 closest list that still exists. When versions differ by only a few cards, matches can be
 split between them arbitrarily: pass --combine to treat every saved deck those matches used as one deck
 (sideboard = every card in any version); add --deck NAME to limit it to decks whose
-name contains NAME. --my-arch keeps matches where your own deck (from classify.py) contains
+name contains NAME, or --deck-has CARD,CARD to keep only matches whose best-fitting saved deck has every
+listed card (main or sideboard), which drops matches played with other variants. --my-arch keeps matches where your own deck (from classify.py) contains
 NAME; --mine keeps matches where you showed any of the listed cards, --not-mine drops them.
 Without --carddb, every match in the date range is counted and the deck and
 sideboard sections are skipped. Sideboard
@@ -101,6 +102,7 @@ def prepare(argv):
         if db:
             d = pick_deck(r, decks)
             if not d: continue
+            if a('--deck-has') and not all(c in d['main_n'] or c in d['side_n'] for c in a('--deck-has').split(',')): continue
             r['deck'] = d
         else: r['deck'] = dict(name='(no card database)', main_n={}, side_n={})
         if a('--my-arch') and a('--my-arch').lower() not in r.get('my_arch', '').lower(): continue
@@ -108,12 +110,21 @@ def prepare(argv):
         if a('--not-mine') and set(a('--not-mine').split(',')) & set(r['my_cards']): continue
         M.append(r)
     if '--combine' in argv and db and M:
-        used = {id(r['deck']): r['deck'] for r in M}.values()
-        c = dict(name=(a('--deck') or a('--my-arch') or 'combined') + ' (all versions)', ts=max(d['ts'] for d in used),
+        # Weigh each saved version by the matches played with it, so a card that sat in the
+        # sideboard of one rarely used version doesn't show up as a sideboard card.
+        uses = collections.Counter(id(r['deck']) for r in M)
+        used = {id(r['deck']): r['deck'] for r in M}
+        c = dict(name=(a('--deck') or a('--my-arch') or 'combined') + ' (all versions)', ts=max(d['ts'] for d in used.values()),
                  main=collections.Counter(), side=collections.Counter(), main_n=collections.Counter(), side_n=collections.Counter())
-        for d in used:
-            for k in ('main_n', 'side_n'):
-                for n, q in d[k].items(): c[k][n] = max(c[k][n], q)
+        side_w, main_only_w = collections.Counter(), collections.Counter()
+        for k, d in used.items():
+            for n, q in d['main_n'].items():
+                c['main_n'][n] = max(c['main_n'][n], q)
+                if n not in d['side_n']: main_only_w[n] += uses[k]
+            for n in d['side_n']: side_w[n] += uses[k]
+        for k, d in used.items():
+            for n, q in d['side_n'].items():
+                if side_w[n] >= main_only_w[n]: c['side_n'][n] = max(c['side_n'][n], q)
         for r in M: r['deck'] = c
     return dict(matches=M, db=db, fmt=fmt, since=since, until=until, decks=decks)
 
